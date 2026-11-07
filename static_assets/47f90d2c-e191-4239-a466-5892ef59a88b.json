@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "parkVersion": 5,
-  "generatedAt": "2026-09-15T17:38:54Z",
+  "parkVersion": 9,
+  "generatedAt": "2026-11-07T20:22:14Z",
   "park": {
     "id": "47f90d2c-e191-4239-a466-5892ef59a88b",
     "name": "EPCOT",
@@ -192,6 +192,14 @@
       "parkId": "47f90d2c-e191-4239-a466-5892ef59a88b",
       "name": "Test Track",
       "emoji": "🛣️",
+      "entranceCircles": [
+        {
+          "id": "standby",
+          "latitude": 28.373248,
+          "longitude": -81.547541,
+          "radius": 10.0
+        }
+      ],
       "entrancePolygon": {
         "type": "Polygon",
         "coordinates": [
@@ -547,6 +555,12 @@
       "parkId": "47f90d2c-e191-4239-a466-5892ef59a88b",
       "name": "Reflections of China",
       "emoji": "🐼"
+    },
+    {
+      "id": "f3bb21e6-e843-4c31-834f-b87f60c2ab3e",
+      "parkId": "47f90d2c-e191-4239-a466-5892ef59a88b",
+      "name": "Living with the Land – Glimmering Greenhouses",
+      "emoji": "🌱"
     },
     {
       "id": "fb076275-0570-4d62-b2a9-4d6515130fa3",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "parkVersion": 4,
-  "generatedAt": "2026-09-12T22:59:22Z",
+  "parkVersion": 7,
+  "generatedAt": "2026-11-07T20:22:14Z",
   "park": {
     "id": "288747d1-8b4f-4a64-867e-ea7c9b27bad8",
     "name": "Disney's Hollywood Studios",
@@ -105,6 +105,12 @@
       "emoji": "🤖"
     },
     {
+      "id": "632af5e9-b40c-419a-af93-2ea3c9e21107",
+      "parkId": "288747d1-8b4f-4a64-867e-ea7c9b27bad8",
+      "name": "Once Upon a Studio Theater",
+      "emoji": "🖌️"
+    },
+    {
       "id": "6e118e37-5002-408d-9d88-0b5d9cdb5d14",
       "parkId": "288747d1-8b4f-4a64-867e-ea7c9b27bad8",
       "name": "Mickey & Minnie's Runaway Railway",
@@ -121,6 +127,12 @@
       "parkId": "288747d1-8b4f-4a64-867e-ea7c9b27bad8",
       "name": "Vacation Fun - An Original Animated Short with Mickey & Minnie",
       "emoji": "📽️"
+    },
+    {
+      "id": "add7208f-98a9-4f9d-b1d2-c6f8624e3221",
+      "parkId": "288747d1-8b4f-4a64-867e-ea7c9b27bad8",
+      "name": "Olaf Draws!",
+      "emoji": "⛄"
     },
     {
       "id": "d56506e2-6ad3-443a-8065-fea37987248d",

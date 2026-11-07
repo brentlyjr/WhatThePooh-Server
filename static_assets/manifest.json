@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "manifestVersion": 37,
-  "generatedAt": "2026-09-17T16:35:23Z",
-  "sourceCommit": "b532a52",
+  "manifestVersion": 79,
+  "generatedAt": "2026-11-07T20:22:14Z",
+  "sourceCommit": "f8ffa2b",
   "resorts": {
     "url": "resorts.json",
     "resortsVersion": 4,
@@ -21,18 +21,18 @@
     {
       "id": "12dbb85b-265f-44e6-bccf-f1faa17211fc",
       "name": "Universal Epic Universe",
-      "parkVersion": 1,
+      "parkVersion": 2,
       "url": "12dbb85b-265f-44e6-bccf-f1faa17211fc.json",
-      "sha256": "68cd44f8ac69d46a25d2dfd6b8f9da2f2f2eb97eae8c2cd516118d234d94eba0",
-      "bytes": 2177
+      "sha256": "e67f6ea3a617d9d584349e91f7e9b240680af845f9b8b4e7ae7d2dea3e30d5eb",
+      "bytes": 2456
     },
     {
       "id": "1c84a229-8862-4648-9c71-378ddd2c7693",
       "name": "Disney's Animal Kingdom",
-      "parkVersion": 5,
+      "parkVersion": 8,
       "url": "1c84a229-8862-4648-9c71-378ddd2c7693.json",
-      "sha256": "5782a2a75508a05e208eab948015d75b1c4bbce5173c3c4dd2e478c6ce6e7ad1",
-      "bytes": 10275
+      "sha256": "4c61fbdd19bd89b2a0354902eaafa66369d6c8ee9e2551febe7c8455d22fb347",
+      "bytes": 11906
     },
     {
       "id": "267615cc-8943-4c2a-ae2c-5da728ca591f",
@@ -45,26 +45,26 @@
     {
       "id": "288747d1-8b4f-4a64-867e-ea7c9b27bad8",
       "name": "Disney's Hollywood Studios",
-      "parkVersion": 4,
+      "parkVersion": 7,
       "url": "288747d1-8b4f-4a64-867e-ea7c9b27bad8.json",
-      "sha256": "174b9dd66399d6743221bcd4ae89cf6e95f94bd2a8ae9fd51d18dcc4dcb32ba8",
-      "bytes": 3751
+      "sha256": "997b8464fcc6f5638936edb7b7bd5aca69125410bd4075a5cb35750f0936b09e",
+      "bytes": 4112
     },
     {
       "id": "3cc919f1-d16d-43e0-8c3f-1dd269bd1a42",
       "name": "Tokyo Disneyland",
-      "parkVersion": 1,
+      "parkVersion": 3,
       "url": "3cc919f1-d16d-43e0-8c3f-1dd269bd1a42.json",
-      "sha256": "2c69dd4f243ba5e1b9fd489212123814a7580c69cec5f8626d98d8684d6b116e",
+      "sha256": "f057fbb61b8588e7c8cc198978c17ab4d9c650a721b0c5ddad44ac557206a58c",
       "bytes": 6194
     },
     {
       "id": "47f90d2c-e191-4239-a466-5892ef59a88b",
       "name": "EPCOT",
-      "parkVersion": 5,
+      "parkVersion": 9,
       "url": "47f90d2c-e191-4239-a466-5892ef59a88b.json",
-      "sha256": "27584cd80f3e843da6d95dad0c4dca1c6f6cad68d541caf3f88335b21344a1a8",
-      "bytes": 14130
+      "sha256": "86704c7a977c2e4be3799fe3bff1a3b4082fd63cf1b60e5fa3de251968d90408",
+      "bytes": 14514
     },
     {
       "id": "67b290d5-3478-4f23-b601-2f8fb71ba803",
@@ -77,26 +77,26 @@
     {
       "id": "7340550b-c14d-4def-80bb-acdb51d49a66",
       "name": "Disneyland",
-      "parkVersion": 19,
+      "parkVersion": 47,
       "url": "7340550b-c14d-4def-80bb-acdb51d49a66.json",
-      "sha256": "4227c30be307053ab49e4c468a5571c43677dee0c665eb93a16847a216cc270e",
-      "bytes": 57751
+      "sha256": "26b5fdfd4e828a853b40171eb6de799004efa97ab80cd6cb82a2500f6b562629",
+      "bytes": 70746
     },
     {
       "id": "75ea578a-adc8-4116-a54d-dccb60765ef9",
       "name": "Magic Kingdom",
-      "parkVersion": 8,
+      "parkVersion": 13,
       "url": "75ea578a-adc8-4116-a54d-dccb60765ef9.json",
-      "sha256": "00b328a80d5bea61ceafb150818c2a7ef8a0b3913b371df86b76eded9e0838a3",
-      "bytes": 35028
+      "sha256": "16736eb71801c7e9bd60e4808898970765bb626ca136bd6d102dac26134ad1f0",
+      "bytes": 35335
     },
     {
       "id": "832fcd51-ea19-4e77-85c7-75d5843b127c",
       "name": "Disney California Adventure",
-      "parkVersion": 11,
+      "parkVersion": 21,
       "url": "832fcd51-ea19-4e77-85c7-75d5843b127c.json",
-      "sha256": "0fe8474feba85277b28fcb41c5c5b4ca5fbeb8961ffc8c48ea8245a11b66bb43",
-      "bytes": 33733
+      "sha256": "7ae3245e8b9aef1d662d5c52b53abd3d3b8af21f4a01315402960e39a39662e5",
+      "bytes": 34632
     },
     {
       "id": "bc4005c5-8c7e-41d7-b349-cdddf1796427",
@@ -117,25 +117,25 @@
     {
       "id": "ca888437-ebb4-4d50-aed2-d227f7096968",
       "name": "Disney Adventure World",
-      "parkVersion": 7,
+      "parkVersion": 9,
       "url": "ca888437-ebb4-4d50-aed2-d227f7096968.json",
-      "sha256": "6ea521b6960ba5d48e1e3d5235cc25701a5c1ed9425df3637b15f76c4cd7c10b",
-      "bytes": 19583
+      "sha256": "2175b4777812168c5bed20082279689f6ed47cbdf08ef2e7164388a2253873ca",
+      "bytes": 20336
     },
     {
       "id": "dae968d5-630d-4719-8b06-3d107e944401",
       "name": "Disneyland Paris",
-      "parkVersion": 7,
+      "parkVersion": 10,
       "url": "dae968d5-630d-4719-8b06-3d107e944401.json",
-      "sha256": "e507f3641c72bbf0a1c821fea6cff73cd72f66e7812bbd3898cc820fbd3f972a",
-      "bytes": 33910
+      "sha256": "6826658d5a57889e59e198e67feeeed0b882cab49be774d79cea9f25642d4654",
+      "bytes": 33743
     },
     {
       "id": "ddc4357c-c148-4b36-9888-07894fe75e83",
       "name": "Shanghai Disneyland",
-      "parkVersion": 1,
+      "parkVersion": 3,
       "url": "ddc4357c-c148-4b36-9888-07894fe75e83.json",
-      "sha256": "bfa32a61c9c51aac37ef6a280255164b9e1076f1f239eac8e3b8134d0c3ade69",
+      "sha256": "ddbe1c103f2dd78e54da44233a338da6c83f4bc2f0f8f7eb923dbd14fc81981f",
       "bytes": 16859
     },
     {
