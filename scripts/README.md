@@ -13,7 +13,7 @@ This directory contains scripts for deploying and managing the WhatThePooh Serve
   go run ./scripts/export-feedback.go --db prod --id 128
   ```
 
-  `--list` prints each row’s id, date, logs size, and a short feedback snippet. `--id` writes `YYYY-MM-DD.json` in the current directory (or `YYYY-MM-DD-<id>.json` if that date file already exists). It also writes one `.txt` per day of console logs next to that file, named `YYYY-MM-DD-<log day>.txt`, with the JSON filename’s stem so the text files stay paired with that export.
+  `--list` prints each row’s id, date, name, logs size, and a short feedback snippet. `--id` writes `YYYY-MM-DD.json` in the current directory (or `YYYY-MM-DD-<id>.json` if that date file already exists). It also writes one `.txt` per day of console logs next to that file, named `YYYY-MM-DD-<log day>.txt`, with the JSON filename’s stem so the text files stay paired with that export.
 
 ### Google Cloud Platform (GCP) Deployment
 - **`gcp-deploy.sh`**: Main deployment script for GCP Cloud Run

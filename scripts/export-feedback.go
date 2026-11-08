@@ -31,7 +31,7 @@ var dbURLAssignment = regexp.MustCompile(`^\s*(?:export\s+)?SUPABASE_DB_URL\s*=\
 
 func main() {
 	dbName := flag.String("db", "", "database to read: prod or test")
-	list := flag.Bool("list", false, "list feedback rows (id, date, logs size, feedback snippet)")
+	list := flag.Bool("list", false, "list feedback rows (id, date, name, logs size, feedback snippet)")
 	id := flag.Int("id", 0, "feedback row id to export")
 	flag.Parse()
 
@@ -142,7 +142,7 @@ func unquoteShell(s string) (string, error) {
 
 func listFeedback(ctx context.Context, conn *pgx.Conn) error {
 	rows, err := conn.Query(ctx, `
-		SELECT id, created_date, coalesce(length(logs), 0), coalesce(feedback, '')
+		SELECT id, created_date, coalesce(name, ''), coalesce(length(logs), 0), coalesce(feedback, '')
 		FROM user_feedback
 		ORDER BY created_date DESC, id DESC`)
 	if err != nil {
@@ -150,21 +150,23 @@ func listFeedback(ctx context.Context, conn *pgx.Conn) error {
 	}
 	defer rows.Close()
 
-	fmt.Printf("%-8s  %-25s  %10s  %s\n", "id", "created", "logs_bytes", "feedback")
+	fmt.Printf("%-8s  %-25s  %-20s  %10s  %s\n", "id", "created", "name", "logs_bytes", "feedback")
 	count := 0
 	for rows.Next() {
 		var (
 			id       int
 			created  time.Time
+			name     string
 			logsSize int
 			feedback string
 		)
-		if err := rows.Scan(&id, &created, &logsSize, &feedback); err != nil {
+		if err := rows.Scan(&id, &created, &name, &logsSize, &feedback); err != nil {
 			return fmt.Errorf("scan feedback row: %w", err)
 		}
-		fmt.Printf("%-8d  %-25s  %10d  %s\n",
+		fmt.Printf("%-8d  %-25s  %-20s  %10d  %s\n",
 			id,
 			created.In(time.Local).Format("2006-01-02 15:04:05 MST"),
+			displayName(name),
 			logsSize,
 			snippet(feedback, 60),
 		)
@@ -311,6 +313,14 @@ func exportFilename(created time.Time, id int) string {
 		return fmt.Sprintf("%s-%d.json", date, id)
 	}
 	return name
+}
+
+func displayName(s string) string {
+	s = strings.Join(strings.Fields(s), " ")
+	if s == "" {
+		return "-"
+	}
+	return s
 }
 
 func snippet(s string, n int) string {
