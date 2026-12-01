@@ -588,10 +588,22 @@ func feedbackHandler(c *fiber.Ctx) error {
 		})
 	}
 
-	// Validate logs length if provided (allow larger logs for debugging)
-	if req.Logs != nil && len(*req.Logs) > 20*1024*1024 { // 5MB limit
+	// Validate app version / build number length if provided
+	if req.AppVersion != nil && len(*req.AppVersion) > 64 {
 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
-			"error": "Logs must be 5MB or less",
+			"error": "App version must be 64 characters or less",
+		})
+	}
+	if req.BuildNumber != nil && len(*req.BuildNumber) > 64 {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"error": "Build number must be 64 characters or less",
+		})
+	}
+
+	// Validate logs length if provided (allow larger logs for debugging)
+	if req.Logs != nil && len(*req.Logs) > 20*1024*1024 { // 20MB limit
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"error": "Logs must be 20MB or less",
 		})
 	}
 

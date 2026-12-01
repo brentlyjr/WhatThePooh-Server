@@ -64,4 +64,6 @@ type UserFeedback struct {
 	Email       *string   `json:"email,omitempty"`
 	Feedback    *string   `json:"feedback,omitempty"`
 	Logs        *string   `json:"logs,omitempty"`
+	AppVersion  *string   `json:"appVersion,omitempty"`  // nil for clients that predate the field
+	BuildNumber *string   `json:"buildNumber,omitempty"` // nil for clients that predate the field
 }

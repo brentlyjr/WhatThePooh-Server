@@ -97,11 +97,13 @@ Key architectural points:
 
 ## Database Schema
 
-Initial schema in `supabase/001_initial_schema.sql`:
+Initial schema in `supabase/001_initial_schema.sql` (always reflects the full current schema, for fresh databases). Changes for databases that already exist go in numbered upgrade scripts, applied in order:
+
+- `002_add_feedback_app_version.sql` — adds `user_feedback.app_version` / `build_number`
 
 - `devices` — keyed by `device_token`; `notifications_on` gates whether the device receives pushes; many optional iOS metadata columns
 - `notification_subscriptions` — `(device_token, entity_id, park_id)` composite PK; cascades on device delete
-- `user_feedback` — append-only feedback log
+- `user_feedback` — append-only feedback log; `app_version` / `build_number` record the client build at submit time (NULL for older clients)
 - `entity_status` — last-known status per entity, keyed by `entity_id`; rehydrated into `EntityManager` on startup
 
 RLS is enabled on all tables with a permissive "anonymous access" policy because the server connects as a trusted service via `SUPABASE_DB_URL`.
@@ -122,7 +124,7 @@ Routes are wired in `source/handlers.go:SetupRoutes`. Full request/response exam
 - Entity data: `GET /api/entities`, `GET /api/entities/:id`
 - Ops: `GET /health`, `GET /api/metrics`, `POST /api/cache/expire`, `POST /api/feedback`
 
-Fiber's body limit is raised to 10MB for the feedback endpoint (which accepts attached client logs up to 5MB).
+Fiber's body limit is raised to 30MB for the feedback endpoint, which accepts attached client logs up to 20MB (the extra room covers JSON escaping of the logs string and the other fields).
 
 ## Local vs Production APNS
 

@@ -454,8 +454,8 @@ func (s *SupabaseDB) SetDeviceNotificationState(deviceToken string, notification
 // StoreUserFeedback saves user feedback to the database
 func (s *SupabaseDB) StoreUserFeedback(feedback UserFeedback) error {
 	query := `
-		INSERT INTO user_feedback (device_token, name, email, feedback, logs)
-		VALUES ($1, $2, $3, $4, $5)
+		INSERT INTO user_feedback (device_token, name, email, feedback, logs, app_version, build_number)
+		VALUES ($1, $2, $3, $4, $5, $6, $7)
 	`
 
 	_, err := s.pool.Exec(context.Background(), query,
@@ -464,6 +464,8 @@ func (s *SupabaseDB) StoreUserFeedback(feedback UserFeedback) error {
 		feedback.Email,
 		feedback.Feedback,
 		feedback.Logs,
+		feedback.AppVersion,
+		feedback.BuildNumber,
 	)
 
 	if err != nil {

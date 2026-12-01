@@ -142,7 +142,7 @@ func unquoteShell(s string) (string, error) {
 
 func listFeedback(ctx context.Context, conn *pgx.Conn) error {
 	rows, err := conn.Query(ctx, `
-		SELECT id, created_date, coalesce(name, ''), coalesce(length(logs), 0), coalesce(feedback, '')
+		SELECT id, created_date, coalesce(name, ''), coalesce(app_version, ''), coalesce(build_number, ''), coalesce(length(logs), 0), coalesce(feedback, '')
 		FROM user_feedback
 		ORDER BY created_date DESC, id DESC`)
 	if err != nil {
@@ -150,23 +150,26 @@ func listFeedback(ctx context.Context, conn *pgx.Conn) error {
 	}
 	defer rows.Close()
 
-	fmt.Printf("%-8s  %-25s  %-20s  %10s  %s\n", "id", "created", "name", "logs_bytes", "feedback")
+	fmt.Printf("%-8s  %-25s  %-20s  %-12s  %10s  %s\n", "id", "created", "name", "version", "logs_bytes", "feedback")
 	count := 0
 	for rows.Next() {
 		var (
 			id       int
 			created  time.Time
 			name     string
+			version  string
+			build    string
 			logsSize int
 			feedback string
 		)
-		if err := rows.Scan(&id, &created, &name, &logsSize, &feedback); err != nil {
+		if err := rows.Scan(&id, &created, &name, &version, &build, &logsSize, &feedback); err != nil {
 			return fmt.Errorf("scan feedback row: %w", err)
 		}
-		fmt.Printf("%-8d  %-25s  %-20s  %10d  %s\n",
+		fmt.Printf("%-8d  %-25s  %-20s  %-12s  %10d  %s\n",
 			id,
 			created.In(time.Local).Format("2006-01-02 15:04:05 MST"),
 			displayName(name),
+			displayVersion(version, build),
 			logsSize,
 			snippet(feedback, 60),
 		)
@@ -340,4 +343,18 @@ func redact(msg, secret string) string {
 		return msg
 	}
 	return strings.ReplaceAll(msg, secret, "<db>")
+}
+
+// displayVersion renders "1.2.0 (42)"; rows from clients that predate the fields show "-".
+func displayVersion(version, build string) string {
+	switch {
+	case version == "" && build == "":
+		return "-"
+	case build == "":
+		return version
+	case version == "":
+		return "(" + build + ")"
+	default:
+		return version + " (" + build + ")"
+	}
 }

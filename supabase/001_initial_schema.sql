@@ -50,6 +50,8 @@ CREATE TABLE IF NOT EXISTS user_feedback (
     email TEXT,
     feedback TEXT CHECK (feedback IS NULL OR length(feedback) <= 1000),
     logs TEXT,
+    app_version TEXT,   -- CFBundleShortVersionString at submit time (NULL for older clients)
+    build_number TEXT,  -- CFBundleVersion at submit time (NULL for older clients)
     FOREIGN KEY (device_token) REFERENCES devices(device_token) ON DELETE SET NULL
 );
 
